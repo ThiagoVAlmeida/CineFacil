@@ -6,6 +6,7 @@ export const createCard = (movie) => {
     const card = document.createElement('article');
 
     card.className = 'movie-card';
+    card.tabIndex = 0;
     card.dataset.id = movie.id;
     const savedMovies = getSavedMovies();
     const isSaved = savedMovies.some(m => m.id === movie.id);
@@ -16,6 +17,16 @@ export const createCard = (movie) => {
 
 
     card.addEventListener('click', (e) => { if (!e.target.closest('.save-button')) card.dispatchEvent(new CustomEvent('movie-open', { bubbles: true, detail: movie })) });
+
+    card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            card.dispatchEvent(new CustomEvent('movie-open', {
+                bubbles: true,
+                detail: movie
+            }));
+        }
+    });
 
     card.querySelector('.save-button').addEventListener('click', e => {
         e.stopPropagation();
