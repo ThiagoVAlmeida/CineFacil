@@ -1,4 +1,4 @@
-import { movies } from './api.js';
+import { getMovies, getRecentMovies } from './api.js';
 import { renderMovies, showDetails } from './ui.js';
 import { getSavedMovies, saveMovie, removeMovie } from './storage.js';
 
@@ -17,9 +17,11 @@ const dialog = document.querySelector('#movieDialog'),
     dialogContent = document.querySelector('#dialogContent');
 
 let activeFilter = 'all', searchTerm = '';
+let movies = [];
+let recentMovies = [];
 
-const getFilteredMovies = () => {
-    return movies.filter(m => {
+const getFilteredMovies = (movieList) => {
+    return movieList.filter(m => {
         const matchesSearch = m.title.toLowerCase().includes(searchTerm);
 
         const matchesFilter =
@@ -34,14 +36,19 @@ const getFilteredMovies = () => {
 };
 
 const render = () => {
-    const filteredMovies = getFilteredMovies();
-    const recentMovies = filteredMovies.filter(m => m.year >= 2022).slice().sort((a, b) => b.year - a.year);
-    const topMovies = filteredMovies.slice().sort((a, b) => b.rating - a.rating).slice(0, 6);
+    const filteredMovies = getFilteredMovies(movies);
+    const filteredRecentMovies = getFilteredMovies(recentMovies);
+
+    const topMovies = getFilteredMovies(movies)
+    .slice()
+    .sort((a, b) => b.rating - a.rating)
+    .slice(0, 6);
 
     renderMovies(movieGrid, filteredMovies);
     emptyState.hidden = filteredMovies.length !== 0;
     movieGrid.closest('.movie-section').hidden = filteredMovies.length === 0;
-    renderMovies(recentGrid, recentMovies);
+
+    renderMovies(recentGrid, filteredRecentMovies);
     renderMovies(topGrid, topMovies);
 };
 
@@ -105,16 +112,18 @@ nav.querySelectorAll('a').forEach(a => {
     });
 });
 
-const featured = movies[0];
-document.querySelector('#heroTitle').textContent = featured.title;
-document.querySelector('#heroRating').textContent = featured.rating;
-document.querySelector('#heroYear').textContent = featured.year;
-document.querySelector('#heroDescription').textContent = featured.description;
-document.querySelector('#heroDetails').addEventListener('click', () => 
-    showDetails(featured, dialog, dialogContent));
+let featured;
 
+document.querySelector('#heroDetails').addEventListener('click', () => {
+    if (featured) {
+        showDetails(featured, dialog, dialogContent);
+    }
+});
 const heroListButton = document.querySelector('#heroList');
+
 const updateHeroButton = () => {
+    if (!featured) return;
+
     const isSaved = getSavedMovies().some(m => m.id === featured.id);
 
     heroListButton.textContent = isSaved
@@ -123,6 +132,8 @@ const updateHeroButton = () => {
 };
 
 heroListButton.addEventListener('click', () => {
+    if (!featured) return;
+
     const isSaved = getSavedMovies().some(m => m.id === featured.id);
 
     if (isSaved) {
@@ -135,6 +146,31 @@ heroListButton.addEventListener('click', () => {
     updateHeroButton();
 });
 
-render();
-renderSavedMovies();
-updateHeroButton();
+const loadMovies = async () => {
+    try {
+        movies = await getMovies();
+        recentMovies = await getRecentMovies();
+
+        featured = movies[0];
+
+        const hero = document.querySelector('.hero');
+
+        if (featured.backdrop) {
+            hero.style.backgroundImage = `url('${featured.backdrop}')`;
+        }
+
+        document.querySelector('#heroTitle').textContent = featured.title;
+        document.querySelector('#heroRating').textContent = featured.rating;
+        document.querySelector('#heroYear').textContent = featured.year;
+        document.querySelector('#heroDescription').textContent = featured.description;
+
+        render();
+        renderSavedMovies();
+        updateHeroButton();
+
+    } catch (error) {
+        console.error('Erro ao carregar os filmes:', error);
+    }
+};
+
+loadMovies();
