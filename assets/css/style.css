@@ -6,13 +6,18 @@
     --surface2: #1b1d26;
     --text: #f3f3f6;
     --muted: #a3a5b1;
-    --accent: #e43b51;
+    --accent: #ed5267;
     --accent2: #b9253a;
     --border: rgba(255, 255, 255, .09)
 }
 
 * {
     box-sizing: border-box;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
 }
 
 html {
@@ -34,8 +39,8 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 28px;
-    background: rgba(11, 12, 16, .95);
-    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -72,11 +77,24 @@ body {
     font-size: .9rem;
     text-decoration: none;
     white-space: nowrap;
+    position: relative;
+    transition: color 0.3s ease;
 }
 
 .nav a:hover,
 .nav a.active {
-    color: white;
+    color: var(--accent);
+}
+
+.nav a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
 }
 
 .header-actions {
@@ -122,6 +140,12 @@ body {
     color: var(--muted);
     cursor: pointer;
     font-size: 1.2rem
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
 }
 
 .icon-button,
@@ -213,7 +237,7 @@ body {
 
 .primary-button {
     background: var(--accent);
-    color: white
+    color: var(--bg);
 }
 
 .primary-button:hover {
@@ -252,7 +276,7 @@ body {
 .filter-chip.selected,
 .filter-chip:hover {
     background: var(--accent);
-    border-color: var(#ffd45a);
+    border-color: #ffd45a;
     color: white
 }
 
@@ -468,10 +492,6 @@ dialog::backdrop {
     --border: rgba(0, 0, 0, .1)
 }
 
-.light-mode .header {
-    background: rgba(241, 241, 245, .95)
-}
-
 .light-mode .hero-shade {
     background: linear-gradient(90deg, rgba(8, 9, 13, .92), rgba(8, 9, 13, .45) 60%, transparent)
 }
@@ -479,6 +499,70 @@ dialog::backdrop {
 .light-mode .hero-content,
 .light-mode .hero h1 {
     color: white
+}
+
+.empty-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-top: 20px;
+}
+
+.empty-list-icon {
+    font-size: 48px;
+    color: var(--accent);
+    line-height: 1;
+}
+
+.empty-list h3 {
+    font-size: 1.3rem;
+    color: var(--text);
+}
+
+.empty-list p {
+    max-width: 400px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.empty-list .primary-button {
+    margin-top: 10px;
+    text-decoration: none;
+}
+
+.empty-list[hidden] {
+    display: none;
+}
+
+.tmdb-credit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.tmdb-credit img {
+    width: 120px;
+    max-width: 100%;
+    height: auto;
+}
+
+.tmdb-credit p {
+    max-width: 500px;
+    font-size: .75rem;
+    line-height: 1.5;
+    color: var(--muted);
 }
 
 @media(max-width:1100px) {

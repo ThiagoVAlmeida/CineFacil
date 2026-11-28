@@ -12,22 +12,26 @@
 <body>
     <header class="header">
         <a href="#inicio" class="brand" aria-label="CineFacil, página inicial">
-            <span class="brand-icon">◉</span>Cine<span>Facil</span></a>
+            <span class="brand-icon" aria-hidden="true">◉</span>Cine<span>Facil</span></a>
         <nav class="nav" aria-label="Navegação Principal">
-            <a class="active" href="#inicio">Início</a>
+            <a href="#inicio">Início</a>
             <a href="#populares">Populares</a>
-            <a href="#avaliados">Bem Avaliados</a>
             <a href="#lancamentos">Lançamentos</a>
+            <a href="#avaliados">Bem Avaliados</a>
+            <a href="#minhaLista">Minha Lista</a>
         </nav>
+
         <div class="header-actions">
-            <label class="search">
+            <div class="search">
                 <span aria-hidden="true">⌕</span>
-                <input id="searchInput" type="search" placeholder="Buscar Filmes..." aria-label="Buscar Filmes">
-                <button id="clearSearch" aria-label="Limpar Pesquisa" hidden>X</button>
-            </label>
+                <input id="searchInput" type="search" placeholder="Buscar filmes...">
+                <button id="clearSearch" type="button" aria-label="Limpar pesquisa" hidden>X</button>
+            </div>
+
             <button class="icon-button" id="themeButton" title="Alternar tema" aria-label="Alternar tema">☾</button>
             <button class="menu-button" id="menuButton" aria-label="Abrir menu" aria-expanded="false">☰</button>
         </div>
+
     </header>
     <main id="inicio">
         <section class="hero" aria-label="Filme em destaque">
@@ -35,7 +39,7 @@
                 <span class="eyebrow">FILME EM DESTAQUE</span>
                 <h1 id="heroTitle">Duna: Parte Dois</h1>
                 <div class="hero-meta">
-                    <span class="rating">★<span id="heroRating">8.5</span></span>
+                    <span class="rating">★ <span id="heroRating">8.5</span></span>
                     <span id="heroYear">2024</span>
                     <span>Ficção Cientifica</span>
                 </div>
@@ -49,13 +53,18 @@
             <div class="hero-shade"></div>
         </section>
         <section class="filters" aria-label="Categorias">
-            <button class="filter-chip selected" data-filter="all">Todos</button>
-            <button class="filter-chip" data-filter="popular">★ Populares</button>
-            <button class="filter-chip" data-filter="top">🏆 Mais bem avaliados</button>
-            <button class="filter-chip" data-filter="action">Ação</button>
-            <button class="filter-chip" data-filter="comedy">Comedia</button>
-            <button class="filter-chip" data-filter="drama">Drama</button>
-            <button class="filter-chip" data-filter="scifi">Ficção Cientifica</button>
+            <button class="filter-chip selected" data-filter="all" aria-pressed="true">Todos</button>
+            <button class="filter-chip" data-filter="popular" aria-pressed="false">★ Populares</button>
+            <button class="filter-chip" data-filter="top" aria-pressed="false">🏆 Mais bem avaliados</button>
+            <button class="filter-chip" data-filter="action" aria-pressed="false">Ação</button>
+            <button class="filter-chip" data-filter="comedy" aria-pressed="false">Comedia</button>
+            <button class="filter-chip" data-filter="drama" aria-pressed="false">Drama</button>
+            <button class="filter-chip" data-filter="scifi" aria-pressed="false">Ficção Cientifica</button>
+        </section>
+        <section class="empty-state" id="emptyState" hidden>
+            <div>⌕</div>
+            <h2>Nenhum filme encontrado</h2>
+            <p>Tente pesquisar com outro título.</p>
         </section>
         <section class="movie-section" id="populares">
             <div class="section-heading">
@@ -85,10 +94,22 @@
             </div>
             <div class="movie-grid" id="topGrid"></div>
         </section>
-        <section class="empty-state" id="emptyState" hidden>
-            <div>⌕</div>
-            <h2>Nenhum filme encontrado</h2>
-            <p>Tente pesquisar com outro título.</p>
+        <section class="movie-section" id="minhaLista">
+            <div class="section-heading">
+                <div>
+                    <h2>Minha Lista</h2>
+                    <p>Filmes que você deseja assistir</p>
+                </div>
+            </div>
+
+            <div class="movie-grid" id="savedGrid"></div>
+
+            <div class="empty-list" id="savedEmpty" hidden>
+                <div class="empty-list-icon">♡</div>
+                <h3>Sua lista está vazia</h3>
+                <p>Adicione filmes que deseja assistir e encontre todos eles aqui.</p>
+                <a href="#populares" class="primary-button">Explorar filmes</a>
+            </div>
         </section>
     </main>
     <footer>
@@ -97,8 +118,12 @@
         </a>
         <p>Explore histórias. Descubra mundos.</p>
         <small>Projeto demonstrativo - imagens e informações de filmes ilustrativas.</small>
+        <div class="tmdb-credit">
+            <img src="assets/img/tmbd-logo.svg" alt="The Movie Database (TMDB)">
+            <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+        </div>
     </footer>
-    <dialog id="movieDialog">
+    <dialog id="movieDialog" aria-label="Detalhes do filme">
         <button class="dialog-close" id="dialogClose" aria-label="Fechar">×</button>
         <div id="dialogContent"></div>
     </dialog>
