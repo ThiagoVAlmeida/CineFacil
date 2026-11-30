@@ -73,9 +73,13 @@
                     <h2>Filmes em destaques</h2>
                     <p>Histórias que vale a pena assistir</p>
                 </div>
-                <button class="text-button" data-scroll="populares">Explorar <span>→</span></button>
+                <button class="explore-button" data-explore="populares">Explorar <span>→</span></button>
             </div>
-            <div class="movie-grid" id="movieGrid"></div>
+            <div class="carousel-container">
+                <button class="carousel-arrow prev" aria-label="Filmes anteriores">‹</button>
+                <div class="movie-grid" id="movieGrid"></div>
+                <button class="carousel-arrow next" aria-label="Próximos filmes">›</button>
+            </div>
         </section>
         <section class="movie-section" id="lancamentos">
             <div class="section-heading">
@@ -83,8 +87,14 @@
                     <h2>Lançamentos recentes</h2>
                     <p>Novidades para a próxima sessão</p>
                 </div>
+                <button class="explore-button" data-explore="lancamentos">Explorar <span>→</span></button>
             </div>
-            <div class="movie-grid" id="recentGrid"></div>
+            
+            <div class="carousel-container">
+                <button class="carousel-arrow prev" aria-label="Filmes anteriores">‹</button>
+                <div class="movie-grid" id="recentGrid"></div>
+                <button class="carousel-arrow next" aria-label="Próximos filmes">›</button>
+            </div>
         </section>
         <section class="movie-section" id="avaliados">
             <div class="section-heading">
@@ -92,8 +102,14 @@
                     <h2>Mais bem avaliados</h2>
                     <p>Favoritos do públicos</p>
                 </div>
+                <button class="explore-button" data-explore="avaliados">Explorar <span>→</span></button>
             </div>
-            <div class="movie-grid" id="topGrid"></div>
+            
+            <div class="carousel-container">
+                <button class="carousel-arrow prev" aria-label="Filmes anteriores">‹</button>
+                <div class="movie-grid" id="topGrid"></div>
+                <button class="carousel-arrow next" aria-label="Próximos filmes">›</button>
+            </div>
         </section>
         <section class="movie-section" id="minhaLista">
             <div class="section-heading">
@@ -101,9 +117,14 @@
                     <h2>Minha Lista</h2>
                     <p>Filmes que você deseja assistir</p>
                 </div>
+                <button class="explore-button" data-explore="minhaLista">Explorar <span>→</span></button>
             </div>
 
-            <div class="movie-grid" id="savedGrid"></div>
+            <div class="carousel-container">
+                <button class="carousel-arrow prev" aria-label="Filmes anteriores">‹</button>
+                <div class="movie-grid" id="savedGrid"></div>
+                <button class="carousel-arrow next" aria-label="Próximos filmes">›</button>
+            </div>
 
             <div class="empty-list" id="savedEmpty" hidden>
                 <div class="empty-list-icon">♡</div>
@@ -124,10 +145,20 @@
             <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
         </div>
     </footer>
+
     <dialog id="movieDialog" aria-label="Detalhes do filme">
         <button class="dialog-close" id="dialogClose" aria-label="Fechar">×</button>
         <div id="dialogContent"></div>
     </dialog>
+
+    <dialog id="exploreDialog" class="explore-dialog">
+        <button class="dialog-close" id="exploreClose" aria-label="Fechar">×</button>
+        <div class="explore-content">
+            <h2 id="exploreTitle">Filmes</h2>
+            <div class="explore-grid" id="exploreGrid"></div>
+        </div>
+    </dialog>
+
     <script type="module" src="assets/js/main.js"></script>
 </body>
 
