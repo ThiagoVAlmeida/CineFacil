@@ -1,5 +1,5 @@
 
-const BASE_URL = 'https://cinefacil-backend-git-main-cine-facil.vercel.app/api';
+const BASE_URL = 'https://cinefacil-backend.vercel.app/api';
 
 const fetchMovies = async (endpoint) => {
     let response;
